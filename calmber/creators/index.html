@@ -35,10 +35,10 @@ main{text-align:center}.intro,.section-head,.creative-note,.essentials,.contact 
 <p class="micro">The final fee and scope are agreed before filming. Sending this form doesn’t book a collaboration.</p>
 <p class="micro">I use Brevo to receive your request and reply about this collaboration. This is not a newsletter signup. <a href="/calmber/creators/privacy/">How your details are used</a>. Please don’t include bank details, tax documents or identity documents.</p>
 <p id="form-error" role="alert" hidden></p><div class="reply-actions"><button class="button" type="submit">Send your request</button><button class="copy-button" type="button" id="copy-message">Copy email message</button></div>
-<div id="message-fallback" hidden><label class="field">Your prepared message<textarea id="prepared-message" rows="9" readonly></textarea></label><p class="micro">Copy this message into an email to hello@tandable.com.</p></div>
-<p id="email-status" role="status" aria-live="polite"></p><p class="micro">You’ll receive an automatic confirmation after submitting. Having trouble? Copy your message or email <a href="mailto:hello@tandable.com">hello@tandable.com</a>.</p>
-<noscript><p>JavaScript is needed to submit this form. Email hello@tandable.com with your name, TikTok profile, and interest in the video brief instead.</p></noscript></form></section>
-<footer><a class="wordmark" href="https://tandable.com">tandable<span>.</span></a><p>Calmber creator guide · <a href="mailto:hello@tandable.com">hello@tandable.com</a></p></footer>
+<div id="message-fallback" hidden><label class="field">Your prepared message<textarea id="prepared-message" rows="9" readonly></textarea></label><p class="micro">Copy this message into an email to degeestkenneth@gmail.com.</p></div>
+<p id="email-status" role="status" aria-live="polite"></p><p class="micro">You’ll receive an automatic confirmation after submitting. Having trouble? Copy your message or email <a href="mailto:degeestkenneth@gmail.com">degeestkenneth@gmail.com</a>.</p>
+<noscript><p>JavaScript is needed to submit this form. Email degeestkenneth@gmail.com with your name, TikTok profile, and interest in the video brief instead.</p></noscript></form></section>
+<footer><a class="wordmark" href="https://tandable.com">tandable<span>.</span></a><p>Calmber creator guide · <a href="mailto:degeestkenneth@gmail.com">degeestkenneth@gmail.com</a></p></footer>
 </main><dialog class="image-viewer" aria-label="Full-size Calmber screenshot"><button type="button" id="close-screen">Close screenshot</button><img alt=""></dialog><script>
 const viewer=document.querySelector('.image-viewer');const enlarged=viewer.querySelector('img');let opener;
 document.querySelectorAll('.screen-button').forEach(button=>button.addEventListener('click',()=>{opener=button;const image=button.querySelector('img');enlarged.src=image.src;enlarged.alt=image.alt;viewer.showModal()}));
@@ -69,15 +69,15 @@ creatorForm.addEventListener('submit',async event=>{
  const status=document.getElementById('email-status');const button=creatorForm.querySelector('button[type="submit"]');const error=document.getElementById('form-error');
  requestPending=true;button.disabled=true;button.textContent='Sending…';status.textContent='Sending your request…';error.hidden=true;
  try{const response=await fetch(creatorForm.action+'?isAjax=1',{method:'POST',body:payload});const result=await response.json();if(!response.ok||result.success!==true)throw new Error('Submission was not confirmed');requestSent=true;status.textContent='Thanks! Your request is in. Check your email for confirmation. I’ll reply personally with the next steps. Please wait until the agreement is signed before filming.';button.textContent='Request sent'}
- catch{status.textContent='';error.textContent='I couldn’t confirm your request was received. Your details are still here. Please try again or copy your message and email hello@tandable.com.';error.hidden=false;button.disabled=false;button.textContent='Send your request'}
+ catch{status.textContent='';error.textContent='I couldn’t confirm your request was received. Your details are still here. Please try again or copy your message and email degeestkenneth@gmail.com.';error.hidden=false;button.disabled=false;button.textContent='Send your request'}
  finally{requestPending=false}
 });
 document.getElementById('copy-message').addEventListener('click',async()=>{
  const message=prepareMessage();if(!message)return;
- const text='To: hello@tandable.com\nSubject: '+message.subject+'\n\n'+message.body;
+ const text='To: degeestkenneth@gmail.com\nSubject: '+message.subject+'\n\n'+message.body;
  const fallback=document.getElementById('message-fallback');const field=document.getElementById('prepared-message');field.value=text;fallback.hidden=false;
- try{await navigator.clipboard.writeText(text);document.getElementById('email-status').textContent='Message copied. Paste it into an email to hello@tandable.com and send it. Copying alone does not submit your request.'}
- catch{field.focus();field.select();document.getElementById('email-status').textContent='Copy the prepared message below and email hello@tandable.com.'}
+ try{await navigator.clipboard.writeText(text);document.getElementById('email-status').textContent='Message copied. Paste it into an email to degeestkenneth@gmail.com and send it. Copying alone does not submit your request.'}
+ catch{field.focus();field.select();document.getElementById('email-status').textContent='Copy the prepared message below and email degeestkenneth@gmail.com.'}
 });
 </script><script>
 (()=>{const track=document.querySelector('.process-track');const cards=[...track.children];const dots=[...document.querySelectorAll('.process-dots button')];const prev=document.querySelector('.process-prev');const next=document.querySelector('.process-next');const count=document.querySelector('.process-count');let current=0;let frame;
