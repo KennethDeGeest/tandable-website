@@ -1,0 +1,98 @@
+#site .story #day{position:absolute;top:0;width:1px;height:1px}
+@media(prefers-reduced-motion:no-preference) and (min-height:760px), (prefers-reduced-motion:no-preference) and (min-width:741px) and (min-height:680px){
+#site .story #day{top:102svh}
+}
+#site .coachlink{display:block;width:fit-content;margin-top:18px;font-size:15px;color:#fff4eb}
+#site .coachlink:hover{text-decoration:underline}
+#site header .btn{order:2}
+#site .menu{order:3;min-height:44px;min-width:32px;align-content:center}
+#site .results{scroll-margin:20px}
+#site .review .try{font-size:17px;margin:0 auto 20px}
+#site .report{margin-top:42px}
+#site .decision{grid-area:1/1;border:0;padding:0 12% 0 0}
+#site .report{grid-template-columns:45% 49%}
+#site .decision p{min-height:6em}
+#site .decision .arrow{margin:0 0 12px}
+#site .steps button{min-height:50px}
+#site #dable{background:#151412;padding:clamp(86px,10vw,170px) 0}
+#site .dablelayout{display:grid;grid-template-columns:46% 46%;gap:8%;align-items:center}
+#site .dableintro .eyebrow{justify-content:flex-start}
+#site .dableintro h2{font-size:clamp(48px,6.65vw,108px)}
+#site .dableintro p{max-width:21em}
+#site .questions{display:grid;gap:0;max-width:445px}
+#site .questions button{text-align:left;padding:19px 30px 19px 0;border-top:1px solid #fff3;position:relative;font-size:17px;letter-spacing:-.02em;color:#d4ccc4}
+#site .questions button:after{content:'↗';position:absolute;right:5px;color:#d4ccc4}
+#site .questions button[aria-pressed=true]:after{color:#ff7745;content:'→'}
+#site .questions button[aria-pressed=true],#site .questions button:hover{color:white}
+#site .conversation{background:#f8f3ed;color:var(--ink);border-radius:34px;padding:36px 9% 44px;min-height:530px;display:grid;align-content:center;gap:20px}
+#site .conversation small{text-align:center;color:#665f58}
+#site .exchange{font-size:17px;line-height:1.42;letter-spacing:-.015em;min-height:248px}
+#site .ask{background:#1c1a17;color:#fffdfa;padding:13px 18px;border-radius:21px 21px 5px 21px;margin:0 0 14px auto;max-width:90%;width:fit-content}
+#site .reply{background:white;border-radius:21px 21px 21px 5px;padding:18px 20px}
+#site .reply b{display:block;margin-bottom:5px;font-size:15px}
+#site .reply b:before{content:'';display:inline-block;width:9px;height:9px;border-radius:100%;margin-right:7px;background:var(--accent)}
+#site :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+#site .detailshot picture{display:block;height:100%}
+@media(prefers-reduced-motion:no-preference){
+#site .conversation:not(.thinking) .reply span{display:block;animation:reply .35s ease-out}
+@keyframes reply{from{opacity:0;transform:translateY(4px)}}
+}
+@media(max-width:980px){
+#site header nav{gap:16px;font-size:13px}
+#site .dablelayout{grid-template-columns:42% 52%;gap:6%}
+#site .exchange{font-size:16px}
+}
+@media(max-width:740px){
+#site header nav{font-size:17px;gap:0}
+#site .report{display:flex;flex-direction:column;align-items:stretch;margin-top:20px}
+#site .decision{order:-1;padding:20px 0 0;min-height:0;border-top:1px solid #ffffff20}
+#site .decision .arrow{font-size:38px}
+#site .decision p{min-height:4.5em}
+#site .dablelayout{display:flex;flex-direction:column;align-items:stretch;gap:34px}
+#site .conversation{padding:24px 6%;min-height:0;gap:16px}
+#site .dableintro p{font-size:17px;margin:16px 0 24px}
+#site .questions button{font-size:16px;padding-block:16px}
+#site .reply{padding:14px}
+#site .opening{min-height:max(580px,100svh)}
+#site .opening .headline{padding-bottom:5svh}
+#site .coachlink{font-size:14px}
+#site #logging .steps button{padding-block:10px}
+#site .logpin .split{gap:18px}
+#site .logpin .phone{width:min(43vw,20svh)}
+}
+@media(max-height:540px) and (min-width:741px){
+#site .opening{min-height:480px}
+#site .headline{padding:80px 0 24px}
+#site .headline h1{font-size:66px}
+#site .headline p{margin:14px 0 18px}
+}
+@media(max-height:659px) and (max-width:740px){
+#site .opening .headline{padding-bottom:18px}
+#site .headline h1{font-size:14vw}
+#site .headline p{font-size:16px;margin:12px 0}
+}
+#site #logging.free{height:auto}
+#site #logging.free .logpin{position:relative;height:auto;padding-block:34px}
+#site #logging{padding:0;gap:0}
+#site .questions button[aria-pressed=true]{font-weight:620}
+@media(max-width:740px){
+#site #logging .logpin .split{padding:28px 0;gap:18px}
+#site #logging .logpin .eyebrow{display:flex;margin-bottom:8px;font-size:13px}
+#site .decision p{min-height:0}
+#site .daycopy a{display:inline-block}
+}
+@media(max-width:740px) and (min-height:810px) and (prefers-reduced-motion:no-preference){
+#site #logging .logpin .split{padding-block:0}
+}
+@media(max-width:740px){#site .dableintro h2{font-size:14vw}}
+#site .conversation{position:relative}
+#site .dable-switch{position:absolute;top:14px;right:14px}
+#site .conversation .dable-switch{font-size:13px;color:#625b54}
+#site .conversation .dable-switch{z-index:2;top:3px;right:17px} .dablemark{pointer-events:none}
+#site .touch-tip{display:none}
+@media(any-pointer:coarse) and (prefers-reduced-motion:no-preference){
+  #site .dablemark{pointer-events:auto;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+  #site .touch-tip{display:block;color:#71675e;font-size:12px;text-align:center;margin:-12px 0 0}
+  #site .conversation:has(.dable-switch[aria-pressed=true]) .touch-tip{display:none}
+  #site .conversation:has(.dable-switch[aria-pressed=true]) .dablemark{touch-action:auto}
+}

@@ -1,0 +1,11 @@
+#site .opening .eyebrow{justify-content:flex-start;color:inherit;margin-bottom:24px;font-size:clamp(14px,1.22vw,19px)}
+#site .opening p{max-width:22em;text-wrap:pretty;line-height:1.35}
+#site .headline h1{font-size:min(9vw,14svh);line-height:.94}
+#site .headline .coachlink{padding-block:10px;margin-top:8px}
+#site .opening .runner{filter:brightness(.93)}
+@media(max-width:740px){
+#site .opening .eyebrow{margin-bottom:14px}
+#site .headline h1{font-size:min(14.4vw,8svh);line-height:.96}
+#site .opening .headline{padding-bottom:4svh}
+#site .opening .headline p{max-width:22em;font-size:clamp(16px,2.1svh,19px);margin:16px 0 20px}
+}

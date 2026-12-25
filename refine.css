@@ -1,0 +1,81 @@
+#site .totals{display:flex;gap:2em;margin:20px 0;color:#685e55;font-size:15px}
+#site .totals strong{display:block;color:#1c1a17;font-size:clamp(25px,2.4vw,40px);letter-spacing:-.05em}
+#site .daycopy p{margin-bottom:0}
+#site .reviewcopy h2{font-size:clamp(50px,6.1vw,98px)}
+#site .reviewcopy>p{margin:18px 0 26px}
+#site .weekly{border-top:1px solid #ffffff42;max-width:435px;padding-top:20px}
+#site .weekly>small{display:block;font-size:15px;color:#ffbe99}
+#site .weekly .picks{margin:14px 0 18px}
+#site .weekly .change{font-size:clamp(32px,3vw,48px);font-weight:650;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+#site .weekly .change small{font-size:16px;letter-spacing:-.02em;color:#e3d5c9}
+#site .weekly p{font-size:17px;line-height:1.45;margin:8px 0 0;min-height:4.4em;max-width:26em}
+#site .portrait{padding-block:76px}
+#site #progress .outcome span{line-height:1.45;max-width:23em;min-height:2.9em}
+#site #goals{padding-bottom:0}
+#site .midlink{display:flex;justify-content:center;align-items:center;gap:22px;padding:32px 5%;font-size:15px;background:#f8f3ed;border-top:1px solid #201b1717}
+#site .midlink>span>a,#site .ending small a{text-decoration:underline;text-underline-offset:3px}
+#site .ending small{display:block;margin-top:16px;color:#fff4ea;font-size:14px}
+#site .coast:after{background:linear-gradient(90deg,#140c08ea,transparent 90%),linear-gradient(0deg,#191816,transparent 36%)}
+#site .coast img{object-position:center 55%}
+#site .phone .enlarge{position:absolute;inset:0;z-index:3;cursor:zoom-in;display:flex;align-items:start;justify-content:end;padding:14% 5% 0;background:none;border:0;width:100%;height:100%;border-radius:inherit}
+#site .enlarge span{background:#211c17db;color:white;border-radius:50%;font-size:21px;line-height:32px;width:32px;opacity:0}
+#site .enlarge:is(:hover,:focus-visible) span{opacity:1}
+#site .enlarge:focus-visible{outline:3px solid #ff733a;outline-offset:-4px}
+.screenZoom{position:fixed;inset:0;margin:auto;border:0;padding:0;background:transparent;overflow:visible;max-width:96vw;max-height:96svh}
+.screenZoom::backdrop{background:#120f0de8}
+.screenZoom img{display:block;border-radius:25px;max-width:94vw;max-height:91svh;cursor:zoom-out}
+.screenZoom button{position:absolute;right:-50px;top:0;width:44px;height:44px;border-radius:50%;border:0;background:#211e1bea;color:white;font-size:26px;cursor:pointer}
+#site #dinner .picks button{padding-inline:clamp(11px,1.3vw,20px)}
+#site #dable .dablelayout{padding-block:0}
+#site #dable{padding-block:clamp(60px,8vw,130px)}
+#site .dableintro p{margin-bottom:0}
+#site .logpin .kitchen img{object-position:center}
+@media(min-width:741px) and (max-width:940px){
+#site .runner{object-position:85% center}
+#site #dinner .picks button,#site .weekly .picks button,#site .questions.picks button{font-size:14px;padding-inline:10px}
+#site .daycopy{width:37vw}
+}
+@media(max-width:740px){
+#site .totals{justify-content:center;gap:36px;margin:12px auto;font-size:14px}
+#site .daycopy p{margin:10px auto 0;max-width:22em}
+#site .daycopy a{padding:10px 0 5px}
+#site .daily{gap:20px}
+#site .daily .phone{width:min(46vw,22svh)}
+#site .portrait{padding:clamp(190px,32svh,330px) 0 32px}
+#site .portrait>img{height:54%;object-position:66% 40%}
+#site .portrait:after{background:linear-gradient(0deg,#151412 46%,#151412cf 59%,transparent 85%)}
+#site .reviewcopy h2{font-size:min(12vw,58px)}
+#site .reviewcopy>p{font-size:17px;margin:14px 0 22px}
+#site .weekly .picks button{padding-inline:clamp(10px,4vw,18px)}
+#site .weekly p{font-size:16px}
+#site #logging .kitchen{height:min(38%,82vw)}
+#site #logging .logpin .demo{min-height:min(81vw,345px);align-items:center}
+#site #logging .logpin .phone{width:min(48vw,198px)}
+#site #logging .logpin .split{gap:26px}
+#site #logging .logpin .eyebrow{display:none}
+#site .midlink{flex-direction:column;gap:15px;padding:24px 4% 40px;font-size:14px}
+#site #dable{padding:44px 0}
+#site #dable .conversation{gap:12px;padding:20px 5%}
+#site #dable .dableintro p{margin:12px 0 0}
+#site #dable .questions.picks{margin-top:14px}
+#site #dinner .picks button{font-size:14px;padding-inline:clamp(8px,2.7vw,15px)}
+#site #dinner .phone{width:min(66vw,275px)}
+#site .coast:after{background:linear-gradient(0deg,#191816 34%,transparent 67%)}
+#site .coast img{object-position:55% 60%}
+.screenZoom button{right:4px;top:4px}
+}
+@media(max-width:365px){#site #dinner .picks button{font-size:13px;padding-inline:7px}}
+@media(prefers-reduced-motion:no-preference){
+#site .totals strong{animation:figureIn linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+@keyframes figureIn{from{transform:translateY(8px)}to{transform:none}}
+}
+#site .weekly .change small{display:inline;white-space:nowrap;letter-spacing:0;font-size:15px}
+#site .weekly .change{font-size:clamp(26px,7vw,39px)}
+#site .totals{font-variant-numeric:tabular-nums}
+#site .totals>div{min-width:6em}
+#site #progress .picks,#site #dinner .picks{max-width:100%}
+#site .opening .coachlink{position:relative}
+#site .opening .coachlink:before{content:'';position:absolute;inset:-5px 0}
+@media(min-width:741px) and (max-width:910px){#site .weekly .change{font-size:30px}}
+@media(max-width:740px){#site .totals{gap:20px}}
+@media(max-width:340px){#site .weekly .change small{font-size:13px}}
