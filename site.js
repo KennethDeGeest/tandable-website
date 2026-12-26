@@ -77,6 +77,64 @@ function loadLegacy(id) {
   }))
   return archiveLoads.get(id)
 }
+const reader = document.getElementById('reader')
+const paper = reader.querySelector('.paper')
+const picker = reader.querySelector('select')
+const documentsByHash = new Map()
+for (const link of document.querySelectorAll('#contact nav a')) {
+  const name = link.pathname.split('/').pop().split('.')[0]
+  const hash = name === 'website' ? 'website-privacy' : 'tandable-' + name
+  documentsByHash.set(hash, link.pathname)
+  picker.add(new Option(link.textContent, hash))
+}
+picker.onchange = () => { location.hash = picker.value }
+let pendingDocument
+async function showDocument(id, section) {
+  const path = documentsByHash.get(id)
+  pendingDocument?.abort()
+  const controller = pendingDocument = new AbortController()
+  picker.value = id
+  if (!reader.open) reader.showModal()
+  paper.textContent = 'Loading…'
+  try {
+    const response = await fetch(path, {signal:controller.signal})
+    if (!response.ok) throw Error()
+    const content = new DOMParser().parseFromString(await response.text(), 'text/html').querySelector('main')
+    if (!content) throw Error()
+    if (controller.signal.aborted) return
+    paper.replaceChildren(...content.childNodes)
+    paper.scrollTop = 0
+    if (section) paper.querySelector('#'+CSS.escape(section))?.scrollIntoView()
+  } catch {
+    if (controller.signal.aborted) return
+    const link = document.createElement('a')
+    link.href = path
+    link.textContent = 'Open the full page'
+    link.dataset.direct = ''
+    paper.replaceChildren('Unable to load this document. ', link)
+  }
+}
+reader.addEventListener('close', () => {
+  pendingDocument?.abort()
+  if (documentsByHash.has(location.hash.slice(1).split('/')[0])) {
+    history.replaceState(null,'',location.pathname+location.search)
+  }
+})
+document.addEventListener('click', event => {
+  const link = event.target.closest('#contact nav a, #reader .paper a')
+  if (!link || link.hasAttribute('data-direct') || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  const path = link.getAttribute('href').startsWith('#') ? documentsByHash.get(picker.value) : link.pathname
+  for (const [id, url] of documentsByHash) {
+    if (link.origin !== location.origin || url !== path) continue
+    event.preventDefault()
+    const section = link.hash.slice(1)
+    if (picker.value === id && reader.open && section) {
+      paper.querySelector('#'+CSS.escape(section))?.scrollIntoView()
+    } else location.hash = id + (section ? '/'+section : '')
+    break
+  }
+})
+
 async function route() {
   if(location.hash==='#tan'){
     history.replaceState(null,'','#dable')
@@ -85,6 +143,13 @@ async function route() {
   const id = location.hash.slice(1)
   if(id==='plans') document.getElementById('plans').open=true
   const current = document.querySelector('dialog[open]')
+  const [documentId, section] = id.split('/')
+  const legacyStyles = document.querySelector('link[href="legacy.css"]')
+  if (legacyStyles) legacyStyles.disabled = !archiveIds.has(id) || documentsByHash.has(documentId)
+  if (documentsByHash.has(documentId)) {
+    if (current && current !== reader) current.close()
+    return showDocument(documentId, section)
+  }
   if (current && current.id !== id) current.close()
   if (!id || document.getElementById('site').contains(document.getElementById(id))) return
   if(id==='bulkbro'){window.scrollTo({top:0,behavior:'instant'});return}

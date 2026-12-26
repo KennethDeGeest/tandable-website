@@ -1,0 +1,46 @@
+#site #contact{background:#191816;color:#faf6ef;width:100%;max-width:none;padding:0;margin:0;border:0}
+#site #contact .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;align-items:start;gap:22px;padding:36px 0 44px}
+#site #contact .brand{display:block;width:fit-content;margin:0 0 16px;font-size:44px;line-height:1;letter-spacing:-.08em}
+#site #contact nav{display:grid;justify-content:start;gap:16px}
+#site #contact nav,#site #contact .brand+a{color:#dbd4cc;font-size:16px;font-weight:400;letter-spacing:-.02em}
+#site #contact nav strong{color:#b4aca3;font-size:13px;font-weight:500;margin-bottom:8px}
+#site #contact nav a:hover,#site #contact .brand+a:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+#site .ending small a{text-decoration:underline;text-underline-offset:3px}
+html:has(#reader[open]){overflow:hidden}
+#reader{position:fixed;inset:0 0 0 auto;margin:0;border:0;border-radius:30px 0 0 30px;padding:0;background:#faf6ef;color:#201c18;width:min(760px,88%);max-width:100%;height:100dvh;max-height:100%;font:18px/1.6 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-.02em;overflow:hidden}
+#reader[open]{display:flex;flex-direction:column}
+#reader::backdrop{background:#100d0b90}
+#reader .reader-bar{display:flex;justify-content:space-between;align-items:center;padding:18px 7%;border-bottom:1px solid #8883;gap:8px}
+#reader .reader-bar a{font-size:30px;font-weight:800;letter-spacing:-.08em;text-decoration:none;color:inherit}
+#reader .reader-bar span{color:#ff5409}
+#reader select,#reader button{font:inherit;font-size:15px;cursor:pointer;background:transparent;color:inherit;border:0;padding:0;min-width:0;height:44px}
+#reader button{background:#eae5de;border-radius:50%;font-size:24px;flex:0 0 44px}
+#reader .paper{overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding:40px 8% calc(90px + env(safe-area-inset-bottom))}
+#reader h1,#reader h2,#reader h3{line-height:1.08;letter-spacing:-.045em;margin:36px 0 14px}
+#reader h1{font-size:48px;letter-spacing:-.06em;margin:0 0 28px}
+#reader h2{font-size:29px}
+#reader p{margin:0 0 16px}
+#reader ul,#reader ol{padding-left:1.3em}
+#reader .paper a{color:#a53600;text-decoration:underline;text-underline-offset:3px}
+#reader nav{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:16px}
+#reader nav,#reader aside,#reader article{padding:20px;background:white;border-radius:20px;margin:20px 0}
+#reader :is(article,aside)>:first-child{margin-top:0}
+#reader .paper [id]{scroll-margin-top:24px}
+@media(max-width:740px){
+ #site #contact .wrap{grid-template-columns:1fr 1fr;gap:18px 8px;padding:26px 0 30px;width:calc(100% - 40px)}
+ #site #contact .wrap>div{grid-column:span 2}
+ #site #contact nav{gap:0;font-size:clamp(14px,4vw,16px)}
+ #site #contact nav a{display:flex;align-items:center;min-height:44px}
+ #site #contact .brand{margin-bottom:10px}
+ #site #contact .brand+a{font-size:14px}
+ #reader{width:100%;top:auto;height:91dvh;border-radius:26px 26px 0 0;font-size:16px}
+ #reader .reader-bar{padding:12px 4%}
+ #reader .reader-bar a{font-size:23px}
+ #reader .paper{padding:32px 22px 80px}
+ #reader h1{font-size:37px}
+ #reader h2{font-size:25px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #reader[open]{animation:reader-in .36s ease-out}
+ @keyframes reader-in{from{transform:translateX(100%)}}
+}
